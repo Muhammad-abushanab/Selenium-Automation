@@ -5,6 +5,7 @@ import Pages.CheckoutPageOne;
 import Pages.LoginPage;
 import Pages.ProductPage;
 import Utilites.DriverFactory;
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
@@ -20,10 +21,10 @@ public class LoginAndAddToCart {
     private ProductPage productPage;
     private CartPage cartPage;
     private CheckoutPageOne checkoutPageOne;
-    private final String URL = "https://www.saucedemo.com/";
 
     @BeforeTest
-    public void setup(){
+    public void setup() {
+        String URL = "https://www.saucedemo.com/";
         DriverFactory.getDriver().get(URL);
         loginPage = new LoginPage(DriverFactory.getDriver());
         productPage = new ProductPage(DriverFactory.getDriver());
@@ -32,12 +33,12 @@ public class LoginAndAddToCart {
     }
 
     @Test(priority = 1)
-    public void validTestLoginAndAddToCart() {
+    public void validTestLoginAndAddToCart() throws InterruptedException {
         loginPage.loginWithValidCredentials("standard_user", "secret_sauce");
         Assert.assertTrue(productPage.isOnInventoryPage());
         Assert.assertEquals(productPage.getPageTitleText(), "Products");
 
-        productPage.addToCart(1);
+        productPage.addToCart(4);
         productPage.navigateToCartPage();
 
         cartPage.removeSingleItem();
