@@ -46,7 +46,6 @@ public class DriverActions {
         find(locator).clear();
         find(locator).sendKeys(text);
     }
-
     protected String getText(By locator) {
         return find(locator).getText();
     }
