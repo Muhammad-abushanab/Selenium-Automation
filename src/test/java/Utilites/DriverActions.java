@@ -46,7 +46,11 @@ public class DriverActions {
         find(locator).clear();
         find(locator).sendKeys(text);
     }
+
     protected String getText(By locator) {
         return find(locator).getText();
+    }
+    protected String getText(WebElement parent, By locator) {
+        return parent.findElement(locator).getText();
     }
 }
