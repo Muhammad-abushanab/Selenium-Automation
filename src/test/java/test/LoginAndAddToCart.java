@@ -1,26 +1,18 @@
 package test;
 
-import Pages.CartPage;
-import Pages.CheckoutPageOne;
-import Pages.LoginPage;
-import Pages.ProductPage;
+import Pages.*;
 import Utilites.DriverFactory;
-import org.openqa.selenium.Alert;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
-
-import java.sql.Driver;
-import java.util.Objects;
-import java.util.Random;
 
 public class LoginAndAddToCart {
     private LoginPage loginPage;
     private ProductPage productPage;
     private CartPage cartPage;
     private CheckoutPageOne checkoutPageOne;
+    private CheckoutPageTwo checkoutPageTwo;
+    private CheckoutComplete checkoutComplete;
 
     @BeforeTest
     public void setup() {
@@ -30,6 +22,8 @@ public class LoginAndAddToCart {
         productPage = new ProductPage(DriverFactory.getDriver());
         cartPage = new CartPage(DriverFactory.getDriver());
         checkoutPageOne = new CheckoutPageOne(DriverFactory.getDriver());
+        checkoutPageTwo = new CheckoutPageTwo(DriverFactory.getDriver());
+        checkoutComplete = new CheckoutComplete(DriverFactory.getDriver());
     }
 
     @Test(priority = 1)
@@ -37,7 +31,7 @@ public class LoginAndAddToCart {
         loginPage.loginWithValidCredentials("standard_user", "secret_sauce");
         Assert.assertTrue(productPage.isOnInventoryPage());
         Assert.assertEquals(productPage.getPageTitleText(), "Products");
-
+        Thread.sleep(2000L);
         productPage.addToCart(4);
         productPage.navigateToCartPage();
 
@@ -49,6 +43,13 @@ public class LoginAndAddToCart {
 
         Assert.assertTrue(checkoutPageOne.isFormFilledCorrectly("Shanab", "Shanab", "990"));
         checkoutPageOne.submitForm();
+        Assert.assertTrue(checkoutPageTwo.isOnCheckoutStepTwoPage());
+        Assert.assertTrue(checkoutPageTwo.isTotalEqualsToTheAddedItemPrices());
+        Assert.assertTrue(checkoutPageTwo.isTotalPlusTaxEqualsTotal());
+        checkoutPageTwo.submitReceipt();
+        Assert.assertTrue(checkoutComplete.isOnCheckoutCompletePage());
+        Assert.assertTrue(checkoutComplete.isOrderSubmittedAndTextOfSuccessfulAppears());
+        checkoutComplete.clickBackToHome();
     }
 
 }
