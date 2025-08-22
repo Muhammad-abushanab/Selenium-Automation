@@ -2,6 +2,7 @@ package test;
 
 import Pages.*;
 import Utilites.DriverFactory;
+import Utilites.PropertyManager;
 import org.testng.Assert;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
@@ -12,18 +13,17 @@ public class LoginAndAddToCart {
     private CartPage cartPage;
     private CheckoutPageOne checkoutPageOne;
     private CheckoutPageTwo checkoutPageTwo;
-    private CheckoutComplete checkoutComplete;
+    private CheckoutCompletePage checkoutComplete;
 
     @BeforeTest
     public void setup() {
-        String URL = "https://www.saucedemo.com/";
-        DriverFactory.getDriver().get(URL);
+        DriverFactory.getDriver().get(PropertyManager.getInstance().getUrl());
         loginPage = new LoginPage(DriverFactory.getDriver());
         productPage = new ProductPage(DriverFactory.getDriver());
         cartPage = new CartPage(DriverFactory.getDriver());
         checkoutPageOne = new CheckoutPageOne(DriverFactory.getDriver());
         checkoutPageTwo = new CheckoutPageTwo(DriverFactory.getDriver());
-        checkoutComplete = new CheckoutComplete(DriverFactory.getDriver());
+        checkoutComplete = new CheckoutCompletePage(DriverFactory.getDriver());
     }
 
     @Test(priority = 1)

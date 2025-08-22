@@ -6,14 +6,14 @@ import org.openqa.selenium.WebDriver;
 
 import java.util.Objects;
 
-public class CheckoutComplete extends DriverActions {
+public class CheckoutCompletePage extends DriverActions {
 
     private final By backHomeBy = By.id("back-to-products");
     private final By pageTitle = By.cssSelector(".title");
     private final By homeHeaderBy = By.xpath("//h2[@class='complete-header']");
     private final By completeTextBy = By.xpath("//div[@class='complete-text']");
 
-    public CheckoutComplete(WebDriver driver){
+    public CheckoutCompletePage(WebDriver driver){
         super(driver);
         if(!Objects.equals(driver.getTitle(),"Swag Labs")){
             throw new IllegalArgumentException("This is not the Complete Page Current Page is: " + driver.getTitle());
